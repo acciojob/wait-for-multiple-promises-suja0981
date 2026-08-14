@@ -1,10 +1,8 @@
-//your JS code here. If required.
 const output = document.getElementById("output");
 
 function createPromise() {
     return new Promise(function (resolve) {
 
-        // Random time between 1 and 3 seconds
         const delay = Math.floor(Math.random() * 3) + 1;
 
         setTimeout(function () {
@@ -18,14 +16,10 @@ const promise1 = createPromise();
 const promise2 = createPromise();
 const promise3 = createPromise();
 
-const startTime = Date.now();
-
 Promise.all([promise1, promise2, promise3])
     .then(function (results) {
 
-        const totalTime = (Date.now() - startTime) / 1000;
-
-        // Remove Loading...
+        // Remove Loading row
         output.innerHTML = "";
 
         // Promise 1
@@ -52,7 +46,14 @@ Promise.all([promise1, promise2, promise3])
         `;
         output.appendChild(row3);
 
-        // Total
+        // Maximum time taken by any promise
+        const totalTime = Math.max(
+            results[0],
+            results[1],
+            results[2]
+        );
+
+        // Total row
         const totalRow = document.createElement("tr");
         totalRow.innerHTML = `
             <td><strong>Total</strong></td>
